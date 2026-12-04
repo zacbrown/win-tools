@@ -221,6 +221,7 @@ class DirectArchive {
     [DscProperty(Mandatory)] [string[]] $Binaries
     [DscProperty()]          [string]   $Version
     [DscProperty()]          [string]   $VersionRegex = '(\d+\.\d+\.\d+)'
+    [DscProperty()]          [string[]] $VersionArgs = @('--version')
 
     [DscProperty(NotConfigurable)] [bool]   $Exists
     [DscProperty(NotConfigurable)] [string] $InstalledVersion
@@ -239,6 +240,7 @@ class DirectArchive {
             $r.Binaries         = $this.Binaries
             $r.Version          = $this.Version
             $r.VersionRegex     = $this.VersionRegex
+            $r.VersionArgs      = $this.VersionArgs
             $r.Exists           = $this.AllBinariesPresent()
             $r.InstalledVersion = $this.GetInstalledVersion($primary)
             return $r
@@ -326,7 +328,7 @@ class DirectArchive {
     hidden [string] GetInstalledVersion([string]$BinaryPath) {
         if (-not (Test-Path $BinaryPath)) { return '' }
         $versionContext = Get-WinToolsResourceContext $this
-        Write-WinToolsLog "$versionContext check installed version: $BinaryPath --version"
+        Write-WinToolsLog "$versionContext check installed version: $BinaryPath $($this.VersionArgs -join ' ')"
         try {
             # Run from the binary's own directory: some tools (e.g. hypa) walk
             # up from the process CWD doing project-root detection and crash
@@ -334,7 +336,9 @@ class DirectArchive {
             $out = ''
             Push-Location (Split-Path -Parent $BinaryPath)
             try {
-                $out = & $BinaryPath --version 2>&1 | Out-String
+                $versionArguments = $this.VersionArgs
+                $PSNativeCommandUseErrorActionPreference = $false
+                $out = & $BinaryPath @versionArguments 2>&1 | Out-String
             } finally {
                 Pop-Location
             }

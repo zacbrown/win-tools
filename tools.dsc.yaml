@@ -23,48 +23,48 @@ resources:
           type: WinTools/DirectArchive
           properties:
             Name: ripgrep
-            Url: https://github.com/BurntSushi/ripgrep/releases/download/15.2.0/ripgrep-15.2.0-x86_64-pc-windows-msvc.zip
-            Version: 15.2.0
+            Url: https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-pc-windows-msvc.zip
+            Version: 16.0.0
             Binaries: [rg.exe]
 
         - name: fd
           type: WinTools/DirectArchive
           properties:
             Name: fd
-            Url: https://github.com/sharkdp/fd/releases/download/v10.5.0/fd-v10.5.0-x86_64-pc-windows-msvc.zip
-            Version: 10.5.0
+            Url: https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-x86_64-pc-windows-msvc.zip
+            Version: 10.5.2
             Binaries: [fd.exe]
 
         - name: fzf
           type: WinTools/DirectArchive
           properties:
             Name: fzf
-            Url: https://github.com/junegunn/fzf/releases/download/v0.74.4/fzf-0.74.4-windows_amd64.zip
-            Version: 0.74.4
+            Url: https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-windows_amd64.zip
+            Version: 0.75.0
             Binaries: [fzf.exe]
 
         - name: just
           type: WinTools/DirectArchive
           properties:
             Name: just
-            Url: https://github.com/casey/just/releases/download/1.58.0/just-1.58.0-x86_64-pc-windows-msvc.zip
-            Version: 1.58.0
+            Url: https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-pc-windows-msvc.zip
+            Version: 1.59.0
             Binaries: [just.exe]
 
         - name: uv
           type: WinTools/DirectArchive
           properties:
             Name: uv
-            Url: https://github.com/astral-sh/uv/releases/download/0.13.0/uv-x86_64-pc-windows-msvc.zip
-            Version: 0.13.0
+            Url: https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-pc-windows-msvc.zip
+            Version: 0.13.13
             Binaries: [uv.exe, uvx.exe]
 
         - name: gh
           type: WinTools/DirectArchive
           properties:
             Name: gh
-            Url: https://github.com/cli/cli/releases/download/v2.102.0/gh_2.102.0_windows_amd64.zip
-            Version: 2.102.0
+            Url: https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_windows_amd64.zip
+            Version: 2.106.1
             Binaries: [gh.exe]
 
         - name: 1password-cli
@@ -115,42 +115,43 @@ resources:
           type: WinTools/DirectArchive
           properties:
             Name: dprint
-            Url: https://github.com/dprint/dprint/releases/download/0.61.1/dprint-x86_64-pc-windows-msvc.zip
-            Version: 0.61.1
+            Url: https://github.com/dprint/dprint/releases/download/0.66.1/dprint-x86_64-pc-windows-msvc.zip
+            Version: 0.66.1
             Binaries: [dprint.exe]
 
         - name: beads
           type: WinTools/DirectArchive
           properties:
             Name: beads
-            Url: https://github.com/gastownhall/beads/releases/download/v1.3.1/beads_1.3.1_windows_amd64.zip
-            Version: 1.3.1
+            Url: https://github.com/gastownhall/beads/releases/download/v1.3.4/beads_1.3.4_windows_amd64.zip
+            Version: 1.3.4
             Binaries: [bd.exe]
 
         - name: rtk
           type: WinTools/DirectArchive
           properties:
             Name: rtk
-            Url: https://github.com/rtk-ai/rtk/releases/download/v0.51.0/rtk-x86_64-pc-windows-msvc.zip
-            Version: 0.51.0
+            Url: https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-x86_64-pc-windows-msvc.zip
+            Version: 1.3.0
             Binaries: [rtk.exe]
 
         - name: npiperelay
           type: WinTools/DirectArchive
           properties:
             Name: npiperelay
-            Url: https://github.com/jstarks/npiperelay/releases/download/v0.1.0/npiperelay_windows_amd64.zip
-            # No Version pin: npiperelay has no --version flag, so Test() is
-            # just "does the binary exist" (a pinned Version would re-install
-            # on every apply since the version check would never match).
+            Url: https://github.com/albertony/npiperelay/releases/download/v1.12.3/npiperelay_windows_amd64.zip
+            Version: 1.12.3
+            VersionArgs: [-h]
+            VersionRegex: '(?m)^npiperelay v(\d+\.\d+\.\d+)'
+            # The maintained fork supports bounded retries when the agent pipe is busy.
             Binaries: [npiperelay.exe]
 
         - name: age
           type: WinTools/DirectArchive
           properties:
             Name: age
-            Url: https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-windows-amd64.zip
-            Version: 1.3.2
+            Url: https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-windows-amd64.zip
+            Version: 1.4.0
             # age.exe first: it drives the version check (age --version prints
             # "v1.3.1", and the default (\d+\.\d+\.\d+) regex extracts 1.3.1).
             Binaries: [age.exe, age-keygen.exe, age-plugin-batchpass.exe, age-inspect.exe]
